@@ -6,8 +6,8 @@ const runner = fileURLToPath(new URL('./scan.mjs', import.meta.url))
 export const scanner = {
   version: '1',
   async scan (input) {
-    const result = childProcess.spawnSync('pnpm', [
-      '--silent', 'dlx', 'bun@tool:1.5.0',
+    const result = childProcess.spawnSync('pnx', [
+      '--silent', 'bun@1.5.0',
       '--no-install', '--no-env-file', runner,
     ], {
       cwd: new URL('.', import.meta.url),

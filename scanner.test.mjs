@@ -30,7 +30,8 @@ test('forwards a Socket rejection through the Bun runner', async (t) => {
 
 test('passes packages on stdin and accepts a clean scan', async (t) => {
   t.mock.method(childProcess, 'spawnSync', (command, args, options) => {
-    assert.equal(command, 'pnpm')
+    assert.equal(command, 'pnx')
+    assert.deepEqual(args.slice(0, 2), ['--silent', 'bun@1.5.0'])
     assert.ok(args.includes('--no-install'))
     assert.ok(args.includes('--no-env-file'))
     assert.deepEqual(JSON.parse(options.input), input)
